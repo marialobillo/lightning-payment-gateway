@@ -16,7 +16,8 @@ It is a lab project. The goal is to try real payment-infrastructure patterns, pu
 - **PostgreSQL 16** with `pgx/v5`. Migrations with `golang-migrate` (SQL files in `migrations/`). The migrations are the source of truth for the schema.
 - **Logging:** `log/slog` (JSON in production). Never log HMAC secrets, full invoices or IP addresses.
 - **Metrics:** `prometheus/client_golang`.
-- **Tests:** `go test`, table-driven. Acceptance criteria of each issue must be covered by real tests before opening a PR.
+- **Tests:** `go test -race`, table-driven. Acceptance criteria of each issue must be covered by real tests before opening a PR.
+- **No mutable global state.** Config, logger, DB pool and clients are created in `main` and passed as parameters.
 - **Commits:** Conventional Commits, in English (`feat(payments): add state machine transitions`).
 - **PRs:** one per issue, with `Closes #N`, and a `## Design notes` section: what was chosen, what was discarded, and why.
 - Code, comments, README and commits are in English.
