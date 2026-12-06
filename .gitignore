@@ -35,3 +35,6 @@ claude.local.md
 
 # local drafts
 /issues-draft.md
+
+.claude/
+.agents/
